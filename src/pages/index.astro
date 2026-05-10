@@ -1,0 +1,164 @@
+---
+// src/pages/index.astro
+import PageLayout from "../layouts/PageLayout.astro";
+import { sanityClient } from "sanity:client";
+
+// Fetch 3 latest posts from Sanity
+let latestPosts = [];
+try {
+  latestPosts = await sanityClient.fetch(`
+    *[_type == "post"] | order(publishedAt desc) [0...3] {
+      _id, title, slug, excerpt, publishedAt,
+      "category": category->title,
+      "coverUrl": cover.asset->url
+    }
+  `);
+} catch (e) {
+  // fallback nếu chưa connect Sanity
+  latestPosts = [];
+}
+
+const services = [
+  {
+    icon: "🎯",
+    title: "Strategy & Consulting",
+    desc: "Data-driven strategies that align with your business goals and market opportunities.",
+  },
+  {
+    icon: "💻",
+    title: "Web Design & Development",
+    desc: "Modern, fast, and accessible websites built to convert visitors into customers.",
+  },
+  {
+    icon: "📈",
+    title: "Digital Marketing",
+    desc: "SEO, content, and paid campaigns that generate measurable growth.",
+  },
+  {
+    icon: "🎨",
+    title: "Branding & Identity",
+    desc: "Distinctive brand systems that make a lasting impression.",
+  },
+];
+
+const stats = [
+  { value: "120+", label: "Projects delivered" },
+  { value: "98%",  label: "Client satisfaction" },
+  { value: "8+",   label: "Years of experience" },
+  { value: "40+",  label: "Team members" },
+];
+---
+
+<PageLayout
+  title="Home"
+  description="Professional services tailored to help your business grow and succeed."
+>
+  <!-- HERO -->
+  <section class="relative bg-gradient-to-br from-neutral-50 to-neutral-100 border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-6 py-28 md:py-36">
+      <div class="max-w-3xl">
+        <span class="inline-block text-xs font-semibold tracking-widest text-brand-600 uppercase mb-4 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+          Welcome to CompanyName
+        </span>
+        <h1 class="text-4xl md:text-6xl font-bold text-neutral-900 leading-tight tracking-tight mb-6">
+          We help businesses<br />
+          <span class="text-brand-500">grow with purpose.</span>
+        </h1>
+        <p class="text-lg text-neutral-600 leading-relaxed mb-8 max-w-xl">
+          From strategy to execution, we deliver end-to-end solutions that drive real results — no fluff, just impact.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/contact" class="bg-brand-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-brand-600 transition-colors">
+            Start a project
+          </a>
+          <a href="/services" class="bg-white text-neutral-700 px-6 py-3 rounded-lg font-medium border border-neutral-300 hover:bg-neutral-50 transition-colors">
+            Our services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {stats.map(({ value, label }) => (
+          <div class="text-center">
+            <div class="text-3xl font-bold text-neutral-900 mb-1">{value}</div>
+            <div class="text-sm text-neutral-500">{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">What we do</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mt-2">Our services</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {services.map(({ icon, title, desc }) => (
+          <div class="group p-6 rounded-xl border border-neutral-200 hover:border-brand-200 hover:bg-brand-50/30 transition-all cursor-default">
+            <div class="text-3xl mb-4">{icon}</div>
+            <h3 class="font-semibold text-neutral-900 mb-2">{title}</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/services" class="text-sm font-medium text-brand-600 hover:text-brand-700 underline underline-offset-4">
+          View all services →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST POSTS -->
+  {latestPosts.length > 0 && (
+    <section class="py-20 bg-neutral-50 border-t border-neutral-200">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-baseline justify-between mb-12">
+          <div>
+            <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Latest</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mt-2">From the blog</h2>
+          </div>
+          <a href="/blog" class="text-sm font-medium text-brand-600 hover:text-brand-700">See all →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {latestPosts.map((post) => (
+            <a href={`/blog/${post.slug.current}`} class="group bg-white rounded-xl border border-neutral-200 overflow-hidden hover:shadow-md transition-shadow">
+              {post.coverUrl && (
+                <img src={post.coverUrl + "?w=600&h=300&fit=crop"} alt={post.title} class="w-full h-44 object-cover" loading="lazy" />
+              )}
+              <div class="p-5">
+                {post.category && (
+                  <span class="text-xs font-semibold text-brand-600 uppercase tracking-wide">{post.category}</span>
+                )}
+                <h3 class="font-semibold text-neutral-900 mt-1 mb-2 group-hover:text-brand-600 transition-colors line-clamp-2">{post.title}</h3>
+                <p class="text-sm text-neutral-500 line-clamp-2">{post.excerpt}</p>
+                <div class="mt-3 text-xs text-neutral-400">
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA BANNER -->
+  <section class="py-20 bg-brand-500">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to get started?</h2>
+      <p class="text-brand-100 mb-8 text-lg">Tell us about your project and we'll get back to you within 24 hours.</p>
+      <a href="/contact" class="inline-block bg-white text-brand-600 px-8 py-3 rounded-lg font-semibold hover:bg-brand-50 transition-colors">
+        Contact us today
+      </a>
+    </div>
+  </section>
+</PageLayout>

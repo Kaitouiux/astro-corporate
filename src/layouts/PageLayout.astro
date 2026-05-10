@@ -1,0 +1,22 @@
+---
+// src/layouts/PageLayout.astro
+import BaseLayout from "./BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage}>
+  <Nav slot="header" />
+  <main>
+    <slot />
+  </main>
+  <Footer slot="footer" />
+</BaseLayout>

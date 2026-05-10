@@ -1,0 +1,96 @@
+---
+// src/pages/about.astro
+import PageLayout from "../layouts/PageLayout.astro";
+
+const team = [
+  { name: "Lauren Thompson", role: "CEO & Founder",       initials: "LT", color: "bg-amber-100 text-amber-700" },
+  { name: "Michael Wilson",  role: "Lead Developer",       initials: "MW", color: "bg-blue-100 text-blue-700"  },
+  { name: "Sarah Johnson",   role: "Creative Director",    initials: "SJ", color: "bg-pink-100 text-pink-700"  },
+  { name: "Chris Miller",    role: "Marketing Strategist", initials: "CM", color: "bg-green-100 text-green-700"},
+];
+
+const values = [
+  { icon: "🎯", title: "Results-first",    desc: "Every decision is tied to outcomes that matter for your business." },
+  { icon: "🤝", title: "Transparent",      desc: "No hidden fees, no jargon. Clear communication at every step." },
+  { icon: "⚡", title: "Responsive",       desc: "We reply fast, deliver on time, and respect your deadlines." },
+  { icon: "🔍", title: "Detail-oriented",  desc: "Quality is non-negotiable. We sweat the small stuff so you don't have to." },
+];
+---
+
+<PageLayout title="About" description="Learn about our team and mission.">
+  <!-- Hero -->
+  <section class="bg-neutral-50 border-b border-neutral-200 py-16">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">About us</span>
+        <h1 class="text-4xl font-bold text-neutral-900 mt-2 leading-tight">
+          A team that cares about your growth.
+        </h1>
+        <p class="text-neutral-600 mt-4 leading-relaxed">
+          We're a boutique studio of strategists, designers, and developers. We started in 2018 with a simple belief: great work comes from genuine partnership — not just service delivery.
+        </p>
+        <a href="/contact" class="inline-block mt-6 bg-brand-500 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-600 transition-colors">
+          Work with us
+        </a>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-brand-500 rounded-xl p-6 text-white">
+          <div class="text-3xl font-bold">8+</div>
+          <div class="text-brand-100 text-sm mt-1">Years of experience</div>
+        </div>
+        <div class="bg-neutral-900 rounded-xl p-6 text-white">
+          <div class="text-3xl font-bold">120+</div>
+          <div class="text-neutral-400 text-sm mt-1">Projects delivered</div>
+        </div>
+        <div class="bg-neutral-100 rounded-xl p-6">
+          <div class="text-3xl font-bold text-neutral-900">40+</div>
+          <div class="text-neutral-500 text-sm mt-1">Happy clients</div>
+        </div>
+        <div class="bg-brand-50 border border-brand-100 rounded-xl p-6">
+          <div class="text-3xl font-bold text-brand-600">98%</div>
+          <div class="text-neutral-500 text-sm mt-1">Satisfaction rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Values</span>
+        <h2 class="text-3xl font-bold text-neutral-900 mt-2">How we work</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map(({ icon, title, desc }) => (
+          <div class="p-5 border border-neutral-200 rounded-xl">
+            <div class="text-2xl mb-3">{icon}</div>
+            <h3 class="font-semibold text-neutral-900 mb-1">{title}</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-20 bg-neutral-50 border-t border-neutral-200">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Team</span>
+        <h2 class="text-3xl font-bold text-neutral-900 mt-2">Meet the people</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        {team.map(({ name, role, initials, color }) => (
+          <div class="text-center">
+            <div class={`w-20 h-20 rounded-full ${color} flex items-center justify-center font-bold text-lg mx-auto mb-3`}>
+              {initials}
+            </div>
+            <div class="font-semibold text-neutral-900 text-sm">{name}</div>
+            <div class="text-xs text-neutral-500 mt-0.5">{role}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,108 @@
+---
+// src/pages/blog/[slug].astro
+import PageLayout from "../../layouts/PageLayout.astro";
+import { sanityClient } from "sanity:client";
+
+export async function getStaticPaths() {
+  const posts = await sanityClient.fetch(`
+    *[_type == "post"] { "slug": slug.current }
+  `);
+  return posts.map((p: any) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+
+const post = await sanityClient.fetch(
+  `*[_type == "post" && slug.current == $slug][0] {
+    title, excerpt, publishedAt, body,
+    "category": category->title,
+    "coverUrl": cover.asset->url,
+    "author": author->{ name, bio, "avatarUrl": avatar.asset->url }
+  }`,
+  { slug }
+);
+
+if (!post) return Astro.redirect("/blog");
+
+// Convert Portable Text body to HTML (basic version)
+// Để render rich text đầy đủ: npm install @portabletext/to-html
+const bodyHtml = post.body
+  ? post.body
+      .filter((b: any) => b._type === "block")
+      .map((b: any) =>
+        b.children?.map((c: any) => c.text).join("") || ""
+      )
+      .map((text: string) => `<p>${text}</p>`)
+      .join("\n")
+  : "";
+---
+
+<PageLayout
+  title={post.title}
+  description={post.excerpt}
+  ogImage={post.coverUrl}
+>
+  <!-- Hero -->
+  <section class="bg-neutral-50 border-b border-neutral-200 py-16">
+    <div class="max-w-3xl mx-auto px-6">
+      <a href="/blog" class="text-sm text-brand-600 hover:text-brand-700 font-medium">← Back to blog</a>
+      <div class="mt-4 flex items-center gap-3 text-sm text-neutral-500">
+        {post.category && (
+          <span class="bg-brand-50 text-brand-600 font-semibold px-2.5 py-0.5 rounded-full border border-brand-100 text-xs uppercase tracking-wide">
+            {post.category}
+          </span>
+        )}
+        <span>
+          {new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-neutral-900 mt-4 leading-tight">
+        {post.title}
+      </h1>
+      {post.excerpt && (
+        <p class="mt-4 text-lg text-neutral-600 leading-relaxed">{post.excerpt}</p>
+      )}
+      {post.author && (
+        <div class="mt-6 flex items-center gap-3">
+          {post.author.avatarUrl && (
+            <img
+              src={post.author.avatarUrl + "?w=80&h=80&fit=crop"}
+              alt={post.author.name}
+              class="w-10 h-10 rounded-full object-cover"
+            />
+          )}
+          <div>
+            <div class="font-medium text-neutral-900 text-sm">{post.author.name}</div>
+            {post.author.bio && (
+              <div class="text-xs text-neutral-500">{post.author.bio}</div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Cover image -->
+  {post.coverUrl && (
+    <div class="max-w-4xl mx-auto px-6 -mb-8 relative z-10 mt-8">
+      <img
+        src={post.coverUrl + "?w=1200&h=600&fit=crop"}
+        alt={post.title}
+        class="w-full rounded-xl shadow-md object-cover aspect-[2/1]"
+      />
+    </div>
+  )}
+
+  <!-- Body -->
+  <article class="max-w-3xl mx-auto px-6 py-16">
+    <div class="prose prose-neutral prose-lg max-w-none" set:html={bodyHtml} />
+  </article>
+
+  <!-- Back CTA -->
+  <div class="max-w-3xl mx-auto px-6 pb-20 border-t border-neutral-200 pt-10 flex flex-col sm:flex-row gap-4 items-center justify-between">
+    <a href="/blog" class="text-sm text-brand-600 hover:text-brand-700 font-medium">← More articles</a>
+    <a href="/contact" class="bg-brand-500 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-600 transition-colors">
+      Work with us
+    </a>
+  </div>
+</PageLayout>

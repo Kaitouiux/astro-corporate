@@ -1,0 +1,86 @@
+---
+// src/components/Nav.astro
+const navLinks = [
+  { label: "About",    href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Blog",     href: "/blog" },
+  { label: "Contact",  href: "/contact" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-neutral-200">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="/" class="font-semibold text-neutral-900 text-lg tracking-tight hover:text-brand-600 transition-colors">
+      Company<span class="text-brand-500">.</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      {navLinks.map(({ label, href }) => (
+        <a
+          href={href}
+          class={`text-sm font-medium transition-colors ${
+            currentPath.startsWith(href)
+              ? "text-brand-600"
+              : "text-neutral-600 hover:text-neutral-900"
+          }`}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <a
+        href="/contact"
+        class="text-sm font-medium bg-brand-500 text-white px-4 py-2 rounded-lg hover:bg-brand-600 transition-colors"
+      >
+        Get in touch
+      </a>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button
+      id="menu-toggle"
+      class="md:hidden p-2 rounded-md text-neutral-600 hover:bg-neutral-100 transition"
+      aria-label="Toggle menu"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        <path id="icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-100 bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-3">
+      {navLinks.map(({ label, href }) => (
+        <a href={href} class="text-sm font-medium text-neutral-700 hover:text-brand-600 py-1 transition-colors">
+          {label}
+        </a>
+      ))}
+      <a href="/contact" class="mt-2 text-sm font-medium bg-brand-500 text-white px-4 py-2 rounded-lg text-center hover:bg-brand-600 transition-colors">
+        Get in touch
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu   = document.getElementById("mobile-menu");
+  const open   = document.getElementById("icon-open");
+  const close  = document.getElementById("icon-close");
+
+  toggle?.addEventListener("click", () => {
+    menu?.classList.toggle("hidden");
+    open?.classList.toggle("hidden");
+    close?.classList.toggle("hidden");
+  });
+</script>

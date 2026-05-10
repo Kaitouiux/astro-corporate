@@ -1,0 +1,114 @@
+---
+// src/pages/services.astro
+import PageLayout from "../layouts/PageLayout.astro";
+
+const services = [
+  {
+    icon: "🎯",
+    title: "Strategy & Consulting",
+    desc: "We work with you to define clear goals, understand your market, and create a roadmap that drives sustainable growth.",
+    features: ["Market research", "Competitive analysis", "Go-to-market strategy", "KPI planning"],
+  },
+  {
+    icon: "💻",
+    title: "Web Design & Development",
+    desc: "Fast, accessible, and beautifully designed websites that convert visitors into customers and reflect your brand.",
+    features: ["UI/UX Design", "Astro / Next.js", "CMS integration", "Performance optimization"],
+  },
+  {
+    icon: "📈",
+    title: "Digital Marketing",
+    desc: "Comprehensive campaigns across SEO, content, and paid channels that drive qualified traffic and measurable ROI.",
+    features: ["SEO & content", "Google Ads", "Social media", "Analytics & reporting"],
+  },
+  {
+    icon: "🎨",
+    title: "Branding & Identity",
+    desc: "From logo to full brand system — we help you build a visual identity that's distinctive, consistent, and memorable.",
+    features: ["Logo design", "Brand guidelines", "Color & typography", "Brand voice"],
+  },
+  {
+    icon: "📱",
+    title: "Social Media Management",
+    desc: "Strategic content creation and community management that builds an engaged audience and strengthens brand presence.",
+    features: ["Content calendar", "Copywriting", "Community management", "Monthly reports"],
+  },
+  {
+    icon: "🔧",
+    title: "Ongoing Support & Maintenance",
+    desc: "Monthly retainers covering updates, performance monitoring, security, and continuous improvement.",
+    features: ["Bug fixes & updates", "Performance monitoring", "Security patches", "Priority support"],
+  },
+];
+
+const process = [
+  { step: "01", title: "Discovery", desc: "We learn about your business, goals, and audience through a structured kickoff session." },
+  { step: "02", title: "Strategy", desc: "We define the approach, timeline, and success metrics before touching any deliverables." },
+  { step: "03", title: "Execution", desc: "Our team delivers with regular check-ins, clear communication, and no surprises." },
+  { step: "04", title: "Launch & Measure", desc: "We launch, track results, and iterate based on real data." },
+];
+---
+
+<PageLayout title="Services" description="Professional services to help your business grow.">
+  <section class="bg-neutral-50 border-b border-neutral-200 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Services</span>
+      <h1 class="text-4xl font-bold text-neutral-900 mt-2">What we offer</h1>
+      <p class="text-neutral-600 mt-3 max-w-xl">
+        End-to-end services designed to help your business grow — from strategy to execution.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services grid -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map(({ icon, title, desc, features }) => (
+          <div class="p-6 rounded-xl border border-neutral-200 hover:border-brand-200 hover:shadow-sm transition-all">
+            <div class="text-3xl mb-4">{icon}</div>
+            <h2 class="font-semibold text-neutral-900 mb-2 text-lg">{title}</h2>
+            <p class="text-sm text-neutral-600 leading-relaxed mb-5">{desc}</p>
+            <ul class="space-y-1.5">
+              {features.map((f) => (
+                <li class="flex items-center gap-2 text-sm text-neutral-600">
+                  <span class="text-brand-500 font-bold">✓</span> {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20 bg-neutral-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-brand-400 uppercase">How we work</span>
+        <h2 class="text-3xl font-bold text-white mt-2">Our process</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        {process.map(({ step, title, desc }) => (
+          <div class="border-t-2 border-brand-500 pt-6">
+            <div class="text-brand-400 font-mono text-sm mb-3">{step}</div>
+            <h3 class="font-semibold text-white mb-2">{title}</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-brand-500">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-white mb-4">Not sure where to start?</h2>
+      <p class="text-brand-100 mb-8">Book a free 30-minute consultation and we'll point you in the right direction.</p>
+      <a href="/contact" class="inline-block bg-white text-brand-600 px-8 py-3 rounded-lg font-semibold hover:bg-brand-50 transition-colors">
+        Book a free call
+      </a>
+    </div>
+  </section>
+</PageLayout>
