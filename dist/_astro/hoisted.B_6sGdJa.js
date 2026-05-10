@@ -1,0 +1,1 @@
+const e=document.getElementById("menu-toggle"),t=document.getElementById("mobile-menu"),n=document.getElementById("icon-open"),o=document.getElementById("icon-close");e?.addEventListener("click",()=>{t?.classList.toggle("hidden"),n?.classList.toggle("hidden"),o?.classList.toggle("hidden")});
